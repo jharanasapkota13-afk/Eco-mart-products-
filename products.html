@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoMart – Products</title>
+
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* BACKGROUND */
+body{
+  background:url("/Users/jharana/Desktop/Products/logo.png") center/cover fixed;
+  min-height:100vh;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(6px);
+  z-index:-1;
+}
+
+/* ================= NAVBAR (MATCH HOME PAGE STYLE) ================= */
+.navbar {
+  width: 90%;
+  margin: 25px auto;
+  background: linear-gradient(90deg, #e6f7c8, #cdeea1);
+  padding: 16px 30px;
+  border-radius: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  list-style: none;
+}
+
+.nav-menu li {
+  list-style: none;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: #2e7d32;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 6px 10px;
+  border-radius: 25px;
+  transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+  color: #1b5e20;
+}
+
+.nav-search {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #2e7d32;
+  outline: none;
+  font-size: 14px;
+  color: #2e7d32;
+  border: none;
+  background: white;
+}
+
+.cart {
+  font-weight: 700;
+  color: #1b5e20;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+}
+
+/* CONTENT */
+.container{padding:30px;}
+
+.category-title{
+  margin:25px 0 10px;
+  font-size:22px;
+  color:#1b5e20;
+  border-bottom:2px solid #1b5e20;
+  display:inline-block;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:white;
+  padding:15px;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  border-radius:12px;
+  cursor:pointer;
+  transition:transform 0.3s;
+}
+.card img:hover{transform:scale(1.05);}
+
+.price{margin:8px 0;}
+.old{color:red;text-decoration:line-through;font-size:14px;}
+.discount{color:green;font-weight:bold;margin-left:5px;}
+
+button{
+  background:#2e7d32;
+  color:white;
+  border:none;
+  padding:8px 16px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+/* CART TABLE */
+table{
+  margin-top:25px;
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+}
+th{
+  background:#2e7d32;
+  color:white;
+}
+th,td{
+  padding:12px;
+  border:1px solid #ddd;
+}
+td button{
+  background:#c62828;
+  padding:4px 12px;
+  border-radius:12px;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:100;
+}
+
+.modal-content{
+  background:white;
+  width:90%;
+  max-width:500px;
+  padding:20px;
+  border-radius:15px;
+}
+
+.modal-content img{
+  width:100%;
+  height: 400px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+/* FOOTER */
+.eco-footer{
+  width:90%;
+  margin:40px auto 25px;
+  background:linear-gradient(90deg,#e6f7c8,#cdeea1);
+  padding:18px 25px;
+  border-radius:40px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+  text-align:center;
+}
+
+.footer-content{
+  color:#1b5e20;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">
+    🌳 EcoMart 🌱
+  </div>
+
+  <ul class="nav-menu">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="product.html">Product</a></li>
+    <li><input type="text" class="nav-search" id="search" placeholder="Search products..."></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="research.html">Research</a></li>
+    <li><a href="about us.html">About us</a></li>
+    <li class="cart">🛒 NPR <span id="total">0</span></li>
+  </ul>
+</nav>
+
+<!-- PRODUCT CONTAINER -->
+<div class="container" id="productContainer"></div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span onclick="closeModal()" style="float:right;cursor:pointer;">✖</span>
+    <img id="mImg">
+    <h3 id="mName"></h3>
+    <p id="mDesc"></p>
+    <p><b>NPR <span id="mPrice"></span></b></p>
+    <button onclick="addCart(modalPrice, mName.innerText)">Add to Cart</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-content">
+    <span onclick="closeCheckout()" style="float:right;cursor:pointer;">✖</span>
+    <h3>Checkout</h3>
+    <p>Total Amount: <b>NPR <span id="checkoutTotal"></span></b></p>
+
+    <p><b>Payment Method</b></p>
+    <label><input type="radio" name="pay" checked> Cash on Delivery</label><br>
+    <label><input type="radio" name="pay"> eSewa</label><br>
+    <label><input type="radio" name="pay"> Khalti</label><br>
+
+    <br>
+    <button onclick="confirmOrder()">Buy Now</button>
+    <button onclick="closeCheckout()" style="background:#c62828;">Cancel</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="eco-footer">
+  <p>©️ 2026 <b>EcoMart</b> | Sustainable Living 🌿 | Eco-Friendly Products 🌱</p>
+</div>
+
+<!-- SCRIPT -->
+<script>
+let cart=[];
+let cartTotal=0;
+let modalPrice=0;
+const search=document.getElementById("search");
+const productContainer=document.getElementById("productContainer");
+
+const products=[
+  {name:"Classic Bamboo Bottle",price:1200,desc:"A classic bamboo bottle is an eco-friendly, reusable drink container often featuring an outer layer of natural bamboo, sometimes paired with glass or stainless steel interiors, known for its unique aesthetic, natural antimicrobial properties, and sustainability, with designs ranging from simple tumblers with bamboo lids to insulated flasks with steel infusers.",
+  img:"/Users/jharana/Desktop/HTML/classic.png",discount:10,category:"Bamboo Bottles"},
+  {name:"Travel Bamboo Bottle",price:1400,desc:"Lightweight bamboo bottle.A travel bamboo bottle is an eco-friendly, reusable container with a natural bamboo exterior and often a stainless steel or glass inner lining.",
+  img:"/Users/jharana/Desktop/HTML/travel.png",discount:5,category:"Bamboo Bottles"},
+  {name:"Steel Bamboo Bottle",price:1600,desc:"Insulated bamboo bottle.A steel bamboo bottle is an eco-friendly, stylish drink container featuring a natural bamboo exterior for a unique look and feel, paired with a food-grade stainless steel interior that keeps drinks safe, hot, or cold.",
+  img:"/Users/jharana/Desktop/HTML/steel.png",discount:15,category:"Bamboo Bottles"},
+
+  {name:"Wooden Spoon Set",price:500,desc:"Eco healthy spoons.A wooden spoon set typically includes several durable, non-scratch, and heat-resistant utensils crafted from natural hardwoods like teak, beechwood, or cherrywood.",
+  img:"/Users/jharana/Desktop/HTML/spoon.png",discount:0,category:"Kitchen Items"},
+  {name:"Bamboo Cutting Board",price:900,desc:"Durable board.A bamboo cutting board is a durable, eco-friendly kitchen surface made from fast-growing bamboo, known for being naturally antibacterial, hard, and resistant to knife marks and stains.",
+  img:"/Users/jharana/Desktop/HTML/cutting.png",discount:10,category:"Kitchen Items"},
+  {name:"Reusable Straws",price:300,desc:"Eco straws.Wooden eco-straws are sustainable, biodegradable alternatives to single-use plastic straws, crafted from natural materials like birch, maple, pine, or bamboo.",
+  img:"/Users/jharana/Desktop/HTML/straw.png",discount:0,category:"Kitchen Items"},
+  {name:"Eco Storage Jar",price:800,desc:"Plastic free jar.An eco-friendly, plastic-free storage jar typically featuring a durable borosilicate glass body and an airtight, sustainable bamboo or wooden lid with a food-grade silicone seal.",
+  img:"/Users/jharana/Desktop/HTML/straw bootle.png",discount:5,category:"Kitchen Items"},
+  {name:"Bamboo Dish Brush",price:350,desc:"Natural brush.An Eco Natural Brush is a sustainable alternative to conventional brushes, crafted primarily from renewable and biodegradable materials like bamboo or natural wood.",
+  img:"/Users/jharana/Desktop/HTML/brush.png",discount:0,category:"Kitchen Items"},
+  {name:"Wooden Spatula",price:450,desc:"Heat safe spatula.An eco-spatula is an environmentally conscious version of the versatile kitchen tool, often featuring sustainable materials like wheat straw for the handle to reduce plastic, or biodegradable plastics for single-use lab spatulas.",
+  img:"/Users/jharana/Desktop/HTML/spatula.png",discount:0,category:"Kitchen Items"},
+  {name:"Bamboo kitchen Set",price:2300,desc:"Reusable plates and items.An eco wooden set is a collection of items, typically toys or kitchen utensils, crafted from natural, sustainably sourced wood and finished with non-toxic, child-safe or food-grade materials. ",
+  img:"/Users/jharana/Desktop/HTML/set.png",discount:5,category:"Kitchen Items"},
+  {name:"Eco Lunch Box",price:1300,desc:"Eco lunch box.An eco lunch box is a reusable, sustainable food container, often made from stainless steel or bamboo, designed to replace single-use plastics for packing meals, reducing waste, and avoiding harmful chemicals like BPA.",
+  img:"/Users/jharana/Desktop/HTML/lunch.png",discount:0,category:"Kitchen Items"},
+
+  {name:"Organic Cotton Tote",price:400,desc:"Reusable tote.A cotton tote bag is a durable, reusable, eco-friendly carry-all made from natural fabric, featuring two parallel handles for shoulder or hand carrying, ideal for groceries.",
+  img:"/Users/jharana/Desktop/HTML/organic.png",discount:0,category:"Tote Bags"},
+  {name:"Eco Shopping Bag",price:450,desc:"Grocery tote.A shopping tote bag is a large, versatile, open-top bag with two parallel handles, perfect for carrying groceries, essentials, or daily items, often made from eco-friendly materials like canvas or jute, serving as a stylish and reusable alternative to plastic bags. ",
+  img:"/Users/jharana/Desktop/HTML/shopping.png",discount:5,category:"Tote Bags"},
+  {name:"Canvas Daily Tote",price:550,desc:"very light weight and comfortable.A canvas tote bag is a durable, reusable carryall made from sturdy, plain-woven fabric (often cotton), known for being an eco-friendly alternative to plastic. ",
+  img:"/Users/jharana/Desktop/HTML/shopping.png",discount:0,category:"Tote Bags"},
+  {name:"Travel Tote Bag",price:650,desc:"A travel tote bag is a spacious, versatile carryall with two handles, designed for travel by balancing style and function, often fitting under airplane seats or serving as a personal item, featuring compartments for laptops, documents, and essentials, with materials ranging from durable canvas to structured leather and common features like trolley sleeves and key leashes for organization. ",
+  img:"/Users/jharana/Desktop/HTML/tote travel.png",discount:10,category:"Tote Bags"},
+
+  {name:"Reusable Bamboo Cup",price:700,desc:"Eco bamboo cup.An eco bamboo tea cup is a sustainable, reusable drinkware item made from natural, fast-growing bamboo fibers, offering a lightweight, durable, and biodegradable alternative to plastic or ceramic cups.",
+  img:"/Users/jharana/Desktop/HTML/cup.png",discount:5,category:"Bamboo Cups"},
+  {name:"Protein Bamboo Cup",price:850,desc:"Shake cup.An eco bamboo protein shake cup is a sustainable, reusable alternative to plastic shakers, typically crafted from natural, renewable bamboo fiber or featuring a bamboo lid on a glass or stainless steel body. ",
+  img:"/Users/jharana/Desktop/HTML/shake.png",discount:10,category:"Bamboo Cups"}
+];
+
+function render(){
+  const s=search.value.toLowerCase();
+  productContainer.innerHTML="";
+
+  ["Bamboo Bottles","Kitchen Items","Tote Bags","Bamboo Cups"].forEach(cat=>{
+    productContainer.innerHTML+=`<h2 class="category-title">${cat}</h2><div class="grid" id="${cat}"></div>`;
+    const grid=document.getElementById(cat);
+
+    products.forEach((p,i)=>{
+      if(p.category===cat && p.name.toLowerCase().includes(s)){
+        const fp=p.discount?(p.price*(100-p.discount)/100).toFixed(0):p.price;
+        grid.innerHTML+=`
+        <div class="card">
+          <img src="${p.img}" onclick="openModal(${i})">
+          <h4>${p.name}</h4>
+          <div class="price">
+            ${p.discount?`<span class="old">NPR ${p.price}</span> <span class="discount">${p.discount}% OFF</span> NPR ${fp}`:`NPR ${p.price}`}
+          </div>
+          <button onclick="addCart(${fp},'${p.name}')">Add to Cart</button>
+        </div>`;
+      }
+    });
+  });
+
+  updateCart();
+}
+
+function addCart(price,name){
+  cart.push({name,price});
+  updateCart();
+}
+
+function removeItem(i){
+  cart.splice(i,1);
+  updateCart();
+}
+
+function updateCart(){
+  cartTotal=0;
+  let rows="";
+
+  cart.forEach((c,i)=>{
+    cartTotal+=Number(c.price);
+    rows+=`
+    <tr>
+      <td>${c.name}</td>
+      <td>NPR ${c.price}</td>
+      <td><button onclick="removeItem(${i})">Remove</button></td>
+    </tr>`;
+  });
+
+  total.innerText=cartTotal;
+
+  const old=document.getElementById("cartTable");
+  if(old) old.remove();
+
+  productContainer.innerHTML+=`
+  <div id="cartTable">
+    <h2 class="category-title">Cart Summary</h2>
+    <table>
+      <tr><th>Product</th><th>Price</th><th>Action</th></tr>
+      ${rows || `<tr><td colspan="3">Cart is empty</td></tr>`}
+      <tr>
+        <td><b>Total</b></td>
+        <td colspan="2"><b>NPR ${cartTotal}</b></td>
+      </tr>
+      <tr>
+        <td colspan="3" style="text-align:center">
+          <button onclick="openCheckout()" style="background:#1b5e20;padding:10px 25px;">
+            Checkout
+          </button>
+        </td>
+      </tr>
+    </table>
+  </div>`;
+}
+
+function openModal(i){
+  const p=products[i];
+  modal.style.display="flex";
+  mImg.src=p.img;
+  mName.innerText=p.name;
+  mDesc.innerText=p.desc;
+  modalPrice=p.discount?(p.price*(100-p.discount)/100).toFixed(0):p.price;
+  mPrice.innerText=modalPrice;
+}
+
+function closeModal(){
+  modal.style.display="none";
+}
+
+function openCheckout(){
+  if(cart.length === 0){
+    alert("🛒 Your cart is empty!");
+    return;
+  }
+  document.getElementById("checkoutTotal").innerText = cartTotal;
+  document.getElementById("checkoutModal").style.display = "flex";
+}
+
+function closeCheckout(){
+  document.getElementById("checkoutModal").style.display = "none";
+}
+
+function confirmOrder(){
+  alert(
+    "✅ Order placed successfully!\n\n" +
+    "Total: NPR " + cartTotal + "\n" +
+    "Thank you for shopping with EcoMart 🌿"
+  );
+  cart = [];
+  updateCart();
+  closeCheckout();
+}
+
+search.oninput=render;
+render();
+</script>
+</body>
+</html>
